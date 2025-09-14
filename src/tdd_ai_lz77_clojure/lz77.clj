@@ -6,7 +6,16 @@
   [input]
   (if (empty? input)
     []
-    (mapv (fn [char] [0 0 char]) input)))
+    (loop [i 0
+           result []]
+      (if (>= i (count input))
+        result
+        (let [current-char (nth input i)]
+          (if (and (pos? i) (= current-char (nth input (dec i))))
+            ;; Found a match with the previous character
+            (recur (inc i) (conj result [1 1 current-char]))
+            ;; No match, create literal token
+            (recur (inc i) (conj result [0 0 current-char]))))))))
 
 (defn lz77-decompress
   "Decompress LZ77 compressed tokens back to original string."
