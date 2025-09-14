@@ -21,7 +21,12 @@ run:
 	lein run
 
 test:
-	lein test
+	@if lein test; then \
+		echo "✅ All tests passed!"; \
+	else \
+		echo "❌ Tests failed!"; \
+		exit 1; \
+	fi
 
 check: test check-format scan
 	@echo "All checks completed!"
