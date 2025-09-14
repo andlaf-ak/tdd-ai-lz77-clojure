@@ -11,7 +11,7 @@ help:
 	@echo "  lint    - Lint code using clj-kondo and eastwood"
 	@echo "  scan    - Static code analysis (lint + kibit)"
 	@echo "  clean   - Clean build artifacts"
-	@echo "  dev-setup - Install all development requirements"
+	@echo "  dev-setup - Install all development requirements and Git hooks"
 	@echo "  install-hooks - Install Git pre-commit hooks"
 
 build:
@@ -60,6 +60,8 @@ dev-setup:
 	brew install borkdude/brew/clj-kondo
 	@echo "Installing dependencies..."
 	lein deps
+	@echo "Installing Git hooks..."
+	./scripts/install-hooks.sh
 	@echo "Development setup complete!"
 	@echo "Verify installation with:"
 	@echo "  java -version"

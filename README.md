@@ -70,13 +70,23 @@ Run `make help` to see all available targets:
 - `make lint` - Lint code using clj-kondo and eastwood
 - `make scan` - Static code analysis (lint + kibit)
 - `make clean` - Clean build artifacts
+- `make dev-setup` - Install all development requirements and Git hooks
+- `make install-hooks` - Install Git pre-commit hooks
 
 ## Getting Started
 
+### Quick Setup
 1. Clone the repository
-2. Install requirements (see Installation section)
+2. Run: `make dev-setup` (installs all requirements and Git hooks)
 3. Run tests: `make test`
 4. Run the application: `make run`
+
+### Manual Setup
+1. Clone the repository
+2. Install requirements (see Installation section)
+3. Install Git hooks: `make install-hooks`
+4. Run tests: `make test`
+5. Run the application: `make run`
 
 ## Development Workflow
 
@@ -84,6 +94,16 @@ Run `make help` to see all available targets:
 2. **Format code**: `make format`
 3. **Run tests**: `make test`
 4. **Run static analysis**: `make scan`
+
+## Git Hooks
+
+The project includes pre-commit hooks that automatically:
+1. Format code using `make format`
+2. Run all checks using `make check`
+
+Install with: `make install-hooks`
+
+To skip hooks temporarily: `git commit --no-verify`
 
 ## Dependencies
 
