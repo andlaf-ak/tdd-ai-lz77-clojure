@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+echo "Running pre-commit hooks..."
+
+# Format the code first
+echo "🔧 Formatting code..."
+make format
+
+# Run all checks
+echo "✅ Running checks..."
+make check
+
+echo "✅ Pre-commit hooks completed successfully!"
