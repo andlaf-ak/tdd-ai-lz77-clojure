@@ -7,4 +7,7 @@
     (is (= [] (lz77/lz77-compress ""))))
 
   (testing "Single character input returns literal token (0, 0, character)"
-    (is (= [[0 0 \a]] (lz77/lz77-compress "a")))))
+    (is (= [[0 0 \a]] (lz77/lz77-compress "a"))))
+  
+  (testing "Two different characters return two literal tokens"
+    (is (= [[0 0 \a] [0 0 \b]] (lz77/lz77-compress "ab")))))

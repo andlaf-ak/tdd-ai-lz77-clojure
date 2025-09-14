@@ -6,4 +6,4 @@
   [input]
   (if (empty? input)
     []
-    [[0 0 (first input)]]))
+    (mapv (fn [char] [0 0 char]) input)))
