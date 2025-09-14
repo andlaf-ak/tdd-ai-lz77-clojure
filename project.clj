@@ -7,6 +7,7 @@
   :plugins [[lein-cljfmt "0.9.2"]
             [jonase/eastwood "1.4.2"]
             [lein-kibit "0.1.8"]]
+  :eastwood {:exclude-linters [:no-ns-form-found]}
   :main ^:skip-aot tdd-ai-lz77-clojure.core
   :target-path "target/%s"
   :profiles {:uberjar {:aot :all

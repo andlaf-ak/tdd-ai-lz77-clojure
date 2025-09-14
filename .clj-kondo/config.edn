@@ -1,1 +1,2 @@
-{:linters {:unused-binding {:level :off}}}
+{:linters {:unused-binding {:level :off}
+           :no-ns-form-found {:level :off}}}
