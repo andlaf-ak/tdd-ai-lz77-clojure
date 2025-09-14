@@ -13,4 +13,7 @@
     (is (= [[0 0 \a] [0 0 \b]] (lz77/lz77-compress "ab"))))
 
   (testing "Two identical consecutive characters return literal then match token"
-    (is (= [[0 0 \a] [1 1 \a]] (lz77/lz77-compress "aa")))))
+    (is (= [[0 0 \a] [1 1 \a]] (lz77/lz77-compress "aa"))))
+
+  (testing "Three identical consecutive characters produce appropriate match token"
+    (is (= [[0 0 \a] [1 2 \a]] (lz77/lz77-compress "aaa")))))
