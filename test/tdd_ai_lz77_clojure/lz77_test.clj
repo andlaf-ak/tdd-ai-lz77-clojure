@@ -5,6 +5,6 @@
 (deftest lz77-compress-test
   (testing "Empty input returns empty output"
     (is (= [] (lz77/lz77-compress ""))))
-  
+
   (testing "Single character input returns literal token (0, 0, character)"
     (is (= [[0 0 \a]] (lz77/lz77-compress "a")))))
